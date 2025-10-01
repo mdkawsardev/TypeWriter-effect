@@ -1,36 +1,40 @@
-const titles = [
-  "Web Developer & Freelancer",
-  "Python Enthusiast & Ethical Hacker",
-  "UI/UX Explorer with a Creative Edge"
-];
 
-const typingSpeed = 100;
-const erasingSpeed = 50;
-const delayBetween = 500;
+const text = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+</body>
+</html>`;
+    const speed = 100; // typing speed
+    const pause = 1500; // pause before deleting
+    let i = 0;
+    let isDeleting = false;
 
-let titleIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
+    function typeLoop() {
+      const target = document.getElementById("typewriter");
 
-function typeLoop() {
-  const target = document.getElementById("typewriter-text");
-  const currentTitle = titles[titleIndex];
+      if (!isDeleting) {
+        target.textContent = text.substring(0, i + 1);
+        i++;
+        if (i === text.length) {
+          isDeleting = true;
+          setTimeout(typeLoop, pause);
+          return;
+        }
+      } else {
+        target.textContent = text.substring(0, i - 1);
+        i--;
+        if (i === 0) {
+          isDeleting = false;
+        }
+      }
 
-  if (!isDeleting && charIndex <= currentTitle.length) {
-    target.textContent = currentTitle.substring(0, charIndex);
-    charIndex++;
-    setTimeout(typeLoop, typingSpeed);
-  } else if (isDeleting && charIndex >= 0) {
-    target.textContent = currentTitle.substring(0, charIndex);
-    charIndex--;
-    setTimeout(typeLoop, erasingSpeed);
-  } else {
-    isDeleting = !isDeleting;
-    if (!isDeleting) {
-      titleIndex = (titleIndex + 1) % titles.length;
+      setTimeout(typeLoop, speed);
     }
-    setTimeout(typeLoop, delayBetween);
-  }
-}
 
-window.onload = typeLoop;
+    typeLoop();

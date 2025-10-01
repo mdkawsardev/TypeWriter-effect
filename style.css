@@ -1,16 +1,25 @@
 body {
-  background-color: #111;
-  color: #12e832;
-  font-family: 'Courier New', Courier, monospace;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-}
+      background: #111;
+      color: #fff;
+      font-family: 'Courier New', monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      padding: 2rem;
+      text-align: center;
+    }
 
-.typewriter h1 {
-  border-right: 2px solid #12e832;
-  white-space: nowrap;
-  overflow: hidden;
-  font-size: 2em;
-}
+    #typewriter {
+      font-size: 1rem;
+      border-right: 2px solid #fff;
+      animation: blink 0.7s step-end infinite;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      max-width: 500px;
+    }
+
+    @keyframes blink {
+      0%, 100% { border-color: transparent }
+      50% { border-color: white }
+    }
